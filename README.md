@@ -24,7 +24,17 @@ A `zsh(1)` script to clone and synchronize all of your GitHub repositories local
 - `git` (with SSH access to `github.com`)
 - Optional: GitHub CLI (`gh`) for automatic token discovery via `gh auth token`
 
-## Setup
+## Setup & Installation
+
+Install with `make(1)` (defaults to `PREFIX=/usr/local`, installing `gh-sync` into `$(PREFIX)/bin` and docs into `$(PREFIX)/share/doc/gh-sync`):
+
+```zsh
+make install                    # installs /usr/local/bin/gh-sync
+make PREFIX="$HOME/.local" install
+make uninstall
+```
+
+Or run directly from the checkout:
 
 ```zsh
 chmod +x gh-sync.zsh
@@ -34,6 +44,20 @@ export GITHUB_TOKEN="ghp_..."
 ```
 
 Without a token, you can still query public repositories by passing `-u <username>` (subject to GitHub's 60 requests/hour unauthenticated rate limit).
+
+## Make Targets
+
+| Target | Description |
+| --- | --- |
+| `make` / `make check` | Validate `gh-sync.zsh` syntax with `zsh -n` |
+| `make install` | Install script (`0755`) to `$(DESTDIR)$(BINDIR)/$(TARGET_NAME)` and docs (`0644`) to `$(DESTDIR)$(DOCDIR)` |
+| `make uninstall` | Remove installed script and documentation |
+| `make diff` | Generate a unified `diff(1)` report (`gh-sync.diff`, or override `DIFF_OUT`, `DIFF_REF`, `DIFF_BASE`) |
+| `make diff-installed` | Generate a unified `diff(1)` report comparing the installed script against `gh-sync.zsh` |
+| `make clean` | Remove generated diff reports and temporary files |
+| `make clobber` | Run `clean` and remove logs/archives |
+| `make distclean` | Run `clobber` and remove local `config.mk` overrides |
+| `make help` | Show targets and overridable variables |
 
 ## Usage
 
@@ -73,3 +97,7 @@ Without a token, you can still query public repositories by passing `-u <usernam
 | `-h`, `--help` | Show usage information |
 
 When no category switches (`-f`, `-s`, `-F`, `-o`) are passed, all owned repositories are selected by default. When one or more category switches are passed, their deduplicated union is selected.
+
+## License
+
+MIT License — see [LICENSE.md](LICENSE.md).
